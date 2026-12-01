@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "同心圆距离图",
+    "backgroundColor": "#F1EFE8"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于把你当前的位置设为同心圆中心"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "sitemapLocation": "sitemap.json"
+}

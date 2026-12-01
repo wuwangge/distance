@@ -1,0 +1,59 @@
+<view class="page">
+  <map
+    id="map"
+    class="map"
+    latitude="{{viewCenter.latitude}}"
+    longitude="{{viewCenter.longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    polyline="{{polylines}}"
+    bindtap="onMapTap"
+    bindmarkertap="onMarkerTap"
+    enable-rotate="{{false}}"
+    show-location="{{false}}"
+  ></map>
+
+  <view class="panel">
+    <view class="panel-head">
+      <text class="title">50 km 同心圆距离图</text>
+      <text class="sub">中心：{{centerName}}（{{centerLat}}, {{centerLng}}）</text>
+    </view>
+
+    <view class="row">
+      <button size="mini" bindtap="locate">定位</button>
+      <button size="mini" bindtap="pickCenter">地图选中心</button>
+      <button size="mini" bindtap="backToCenter">回中心</button>
+    </view>
+
+    <view class="row">
+      <input class="input" value="{{centerName}}" bindinput="onCenterNameInput" placeholder="中心名称" />
+      <input class="input small" value="{{centerLat}}" bindinput="onCenterLatInput" placeholder="纬度" />
+      <input class="input small" value="{{centerLng}}" bindinput="onCenterLngInput" placeholder="经度" />
+      <button size="mini" bindtap="applyCenter">应用</button>
+    </view>
+
+    <view class="slider-row">
+      <text class="slider-label">同心圆圈数：{{ringCount}}（每圈 50 km）</text>
+      <slider min="1" max="10" value="{{ringCount}}" bindchange="onRingChange" activeColor="#185FA5" />
+    </view>
+
+    <view class="list">
+      <view class="list-item" wx:for="{{destinations}}" wx:key="id" bindtap="focusDestination" data-id="{{item.id}}">
+        <text class="dest-name">{{item.name}}</text>
+        <text class="dest-distance">{{item.distanceText}} km</text>
+        <button size="mini" catchtap="removeDestination" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+
+    <view class="row">
+      <input class="input" value="{{newName}}" bindinput="onNewNameInput" placeholder="目的地名称" />
+      <input class="input small" value="{{newLat}}" bindinput="onNewLatInput" placeholder="纬度" />
+      <input class="input small" value="{{newLng}}" bindinput="onNewLngInput" placeholder="经度" />
+      <button size="mini" bindtap="pickDestination">图上选点</button>
+      <button size="mini" type="primary" bindtap="addDestination">添加</button>
+    </view>
+
+    <view class="hint" wx:if="{{hint}}">{{hint}}</view>
+    <view class="tip">距离为球面直线距离（大圆距离），不是驾车或步行路线距离。示例目的地坐标可在 index.js 中替换。</view>
+  </view>
+</view>
